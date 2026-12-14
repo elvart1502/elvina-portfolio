@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keycloak OIDC Login Lab | Case Study | Elvina Arthur</title>
+  <meta name="description" content="Case study: an OpenID Connect and OAuth 2.0 login lab on Keycloak with 11 automated tests and a nine-part troubleshooting runbook.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Keycloak OIDC Login Lab | Elvina Arthur">
+  <meta property="og:description" content="Automated tests for OAuth 2.0 and OpenID Connect login, plus a troubleshooting runbook built from observed responses.">
+  <meta property="og:image" content="../assets/img/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site-data.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Elvina Arthur</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Projects</a></li>
+          <li><a href="../resumes.html">Resumes</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../about.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap section-tight prose">
+      <a class="back-link" href="index.html">← All projects</a>
+      <p class="eyebrow">Case study · Cybersecurity</p>
+      <h1>Keycloak OIDC Login Lab</h1>
+      <p class="lede">A local login lab that tests OAuth 2.0 and OpenID Connect end to end, using the authorization code flow with PKCE. Eleven automated tests check the normal login, token tampering and common failures. A runbook explains nine login problems, with the cause and fix for each.</p>
+      <ul class="meta">
+        <li>Lab project</li>
+        <li>Open-source Keycloak 26.0.7</li>
+        <li>Test data only</li>
+        <li>$0 cost</li>
+      </ul>
+
+      <h2>The problem</h2>
+      <p>Login failures often show vague errors, and the same failure can have several causes. Identity teams need to know which responses are expected, which are security controls working as intended, and how to fix each one.</p>
+
+      <h2>Who it is for</h2>
+      <p>Developers and identity teams setting up OAuth 2.0 and OpenID Connect login, and the support staff who troubleshoot it.</p>
+
+      <h2>My role</h2>
+      <p>I chose which failures to reproduce, what counts as a passing result, and the scope and limits. I wrote the runbook entries from the observed responses. AI assistance wrote the setup script, the tests and the CI workflow.</p>
+
+      <h2>What the tests check</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Area</th><th scope="col">What the tests check</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Discovery</td><td>The issuer is correct, and PKCE with S256 is advertised.</td></tr>
+            <tr><td>Normal login</td><td>Login returns a code. The ID token has the right issuer, audience, nonce and expiry, and its RS256 signature verifies.</td></tr>
+            <tr><td>Tampering</td><td>A changed ID token fails signature verification.</td></tr>
+            <tr><td>Userinfo</td><td>A real access token works, and a garbage token returns 401.</td></tr>
+            <tr><td>Failure modes</td><td>Unregistered redirect URI, wrong password, disabled user, wrong PKCE verifier, reused code, and a missing openid scope are each rejected.</td></tr>
+            <tr><td>SAML</td><td>The realm publishes SAML metadata. A full SAML login is not tested yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Results</h2>
+      <p>All 11 tests passed in the latest recorded run, and the suite runs on GitHub Actions against a fresh Keycloak server on every push. The full output is in the repository.</p>
+
+      <h2>The runbook</h2>
+      <p>The runbook covers nine login problems. Each entry lists the symptom the user or app sees, what it means, how to check it, and the fix. Examples include a redirect URI error, a PKCE code mismatch, an authorization code that was already used, a missing ID token from a missing openid scope, and a session cookie that was not sent back. Each entry was reproduced in the test suite.</p>
+
+      <h2>Limits</h2>
+      <ul>
+        <li>This is a local development setup. It is not hardened and is not meant for production.</li>
+        <li>The test passwords sit in the setup script on purpose, and they only work against this local lab.</li>
+        <li>Full SAML login and one-time-code multi-factor authentication are next steps, not finished work.</li>
+      </ul>
+
+      <section class="project-links" data-hide-if-empty aria-labelledby="links-keycloak">
+        <h2 id="links-keycloak">Project links</h2>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-small" data-proj-link="keycloak-login-lab:repo" href="#">View the repository</a>
+          <a class="btn btn-secondary btn-small" data-proj-link="keycloak-login-lab:report" href="#">Read the troubleshooting runbook</a>
+        </div>
+        <p class="muted" style="margin:1rem 0 0;font-size:0.95rem">The repository's README explains how to start Keycloak with Docker Compose and run the 11 tests.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Elvina Arthur · <span data-year></span></p>
+      <ul class="contact-row" aria-label="Footer contact">
+        <li><a data-link="linkedin" href="#">LinkedIn</a></li>
+        <li><a data-link="github" href="#">GitHub</a></li>
+        <li><a data-link="email" href="#">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

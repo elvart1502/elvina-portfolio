@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Identity Lifecycle and Access Review Auditor | Case Study | Elvina Arthur</title>
+  <meta name="description" content="Case study: a Python audit that flags orphaned, leaver, segregation-of-duties, excess-admin and dormant access, with a recommended fix for each finding. Tested on synthetic data.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Identity Lifecycle and Access Review Auditor | Elvina Arthur">
+  <meta property="og:description" content="A Python access-review audit that found all 36 planted issues in synthetic data, with a fix for each finding.">
+  <meta property="og:image" content="../assets/img/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site-data.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Elvina Arthur</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Projects</a></li>
+          <li><a href="../resumes.html">Resumes</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../about.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap section-tight prose">
+      <a class="back-link" href="index.html">← All projects</a>
+      <p class="eyebrow">Case study · Cybersecurity, Analytics</p>
+      <h1>Identity Lifecycle and Access Review Auditor</h1>
+      <p class="lede">A Python audit that flags access an identity team needs to fix: active accounts for people who have left, accounts with no owner, people who can both create a vendor and approve payments, and more. Each finding comes with a recommended action. On synthetic data built with 36 known issues, it found all 36.</p>
+      <ul class="meta">
+        <li>Personal project</li>
+        <li>Synthetic data only</li>
+        <li>Python standard library</li>
+        <li>$0 cost</li>
+      </ul>
+
+      <h2>The problem</h2>
+      <p>Companies accumulate access they should not have. Former employees keep accounts enabled, unused accounts stay active, and some people hold conflicting permissions. Access reviews are often manual and slow, so the risky accounts can stay open for a long time.</p>
+
+      <h2>Who it is for</h2>
+      <p>Identity and access teams running access reviews, and the access owners who have to approve or remove each account.</p>
+
+      <h2>My role</h2>
+      <p>I defined the scope, chose the five rules and their severity, and designed the synthetic data, including the known-issue answer key. I also designed the noisy-data tests and the rules for approved exceptions, and I reviewed the results and wrote the limits. AI assistance wrote much of the code and the tests.</p>
+
+      <h2>Approach</h2>
+      <ol>
+        <li><strong>Join two sources.</strong> The audit matches an HR feed against an application-access export by user.</li>
+        <li><strong>Apply five rules.</strong> Orphan account, leaver with an enabled account, segregation-of-duties conflict, admin rights held outside IT, and dormant (no login in more than 90 days).</li>
+        <li><strong>Recommend an action.</strong> Each finding includes a next step, so the output is a remediation list rather than a list of flags.</li>
+        <li><strong>Test against a known answer.</strong> The data generator plants known issues and writes an answer key, so the rules can be checked.</li>
+        <li><strong>Stress-test with messy data.</strong> A second dataset adds six kinds of false-positive traps, such as service accounts and approved leave.</li>
+        <li><strong>Handle exceptions.</strong> An approved-exceptions file suppresses known-legitimate findings. Each exception needs an approver and an expiry date, and every suppressed finding is kept as audit evidence.</li>
+      </ol>
+
+      <h2>Results</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Check</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Accounts reviewed (synthetic)</td><td class="num">1,567</td></tr>
+            <tr><td>Findings, across 100 users</td><td class="num">116 (36 high severity)</td></tr>
+            <tr><td>Orphaned accounts found</td><td class="num">8 of 8 planted</td></tr>
+            <tr><td>Leavers with enabled accounts found</td><td class="num">12 of 12 planted</td></tr>
+            <tr><td>Segregation-of-duties conflicts found</td><td class="num">10 of 10 planted</td></tr>
+            <tr><td>Excess admin rights found</td><td class="num">6 of 6 planted</td></tr>
+            <tr><td>Extra findings on those four rules</td><td class="num">0</td></tr>
+            <tr><td>Noisy data: false positives before exceptions</td><td class="num">33, all suppressed after exceptions</td></tr>
+            <tr><td>Automated unit tests</td><td class="num">9 passing</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:0.95rem">The dormant rule flagged 80 accounts. Those were not planted, so the rule is verified by its definition rather than by the answer key.</p>
+
+      <h2>Limits</h2>
+      <ul>
+        <li>All of the data is synthetic, and I designed the traps. The results show that the logic works as intended, not how it performs on a real company's export.</li>
+        <li>The exception check confirms that an approver and an expiry date exist. It does not verify who the approver is.</li>
+        <li>Real reviews need more context than this, including role changes and service accounts that are managed differently.</li>
+      </ul>
+
+      <h2>Next step</h2>
+      <p>Connect the audit to an export from a real identity platform, under appropriate permissions, and compare its findings with what an access reviewer finds by hand.</p>
+
+      <section class="project-links" data-hide-if-empty aria-labelledby="links-identity">
+        <h2 id="links-identity">Project links</h2>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-small" data-proj-link="identity-access-auditor:repo" href="#">View the repository</a>
+          <a class="btn btn-secondary btn-small" data-proj-link="identity-access-auditor:report" href="#">Read the full write-up</a>
+        </div>
+        <p class="muted" style="margin:1rem 0 0;font-size:0.95rem">Run the audit yourself with two commands. The repository's README explains each step, and the test suite runs on GitHub Actions.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Elvina Arthur · <span data-year></span></p>
+      <ul class="contact-row" aria-label="Footer contact">
+        <li><a data-link="linkedin" href="#">LinkedIn</a></li>
+        <li><a data-link="github" href="#">GitHub</a></li>
+        <li><a data-link="email" href="#">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

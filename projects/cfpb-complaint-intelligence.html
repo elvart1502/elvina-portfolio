@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auto Loan Complaint Intelligence | Case Study | Elvina Arthur</title>
+  <meta name="description" content="Case study: can AI sort auto-loan complaints into themes a compliance team can rely on? On 150 blind-labeled complaints, AI labels matched mine 60% of the time.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Auto Loan Complaint Intelligence | Elvina Arthur">
+  <meta property="og:description" content="AI labels matched my blind labels 60% of the time on 150 real complaints. Case study with method and limits.">
+  <meta property="og:image" content="../assets/img/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site-data.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Elvina Arthur</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Projects</a></li>
+          <li><a href="../resumes.html">Resumes</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../about.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap section-tight prose">
+      <a class="back-link" href="index.html">← All projects</a>
+      <p class="eyebrow">Case study · Consulting, Analytics, Applied AI</p>
+      <h1>Auto Loan Complaint Intelligence</h1>
+      <p class="lede">Can AI sort consumer complaints into themes a compliance team could rely on? On 150 complaints that I labeled blind, the AI's labels matched mine 60% of the time. Sorting by hand took me about 14 hours per 1,000 complaints.</p>
+      <ul class="meta">
+        <li>Personal project</li>
+        <li>Public CFPB data</li>
+        <li>$0 cost</li>
+        <li>Prototype runs in the browser</li>
+      </ul>
+
+      <h2>The problem</h2>
+      <p>A compliance analyst at an auto lender has to tell their director which specific problems are growing this month, and show the evidence. The categories that consumers choose when they file a complaint are too broad for that. In my test set, the largest CFPB category, "Managing the loan or lease," covered 56 of 150 complaints and spanned 12 of the 13 themes I defined.</p>
+
+      <h2>Who it is for</h2>
+      <p>Complaint and compliance analysts at auto lenders, and the directors who receive their monthly summaries.</p>
+
+      <h2>My role</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">What I did</th><th scope="col">What the AI assistant did</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Defined the problem and the decision it supports. Chose the trade-offs: one product, a monthly view, and no company rankings.</td>
+              <td>Drafted candidate themes and dividing lines for my review.</td>
+            </tr>
+            <tr>
+              <td>Approved the 13 themes and ruled on every disagreement in the practice round.</td>
+              <td>Labeled the test complaints under the same rules, before I read my own test labels.</td>
+            </tr>
+            <tr>
+              <td>Labeled 250 complaints blind and timed each one. Chose to report the locked-test result, not a friendlier practice score.</td>
+              <td>Computed agreement, the kappa statistic and confidence intervals.</td>
+            </tr>
+            <tr>
+              <td>Reviewed the results and wrote the limits.</td>
+              <td>Wrote and ran the Python code, trained the classifier and built the dashboard and prototype.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Approach</h2>
+      <ol>
+        <li><strong>Split the data first.</strong> I reserved practice, test and theme-discovery complaints at random with a fixed seed, before anyone read them.</li>
+        <li><strong>Drafted the themes.</strong> From 160 separate complaints, we drafted 15 themes and merged two small ones into 13.</li>
+        <li><strong>Practice round.</strong> I labeled in a page that hid the CFPB category and timed each complaint. Agreement with the AI began at 35%. I ruled on the 13 disagreements, which became 12 written dividing lines.</li>
+        <li><strong>Locked test.</strong> I labeled 150 test complaints blind. The AI's labels were saved before mine were read, and the test was scored once.</li>
+        <li><strong>Classifier.</strong> A free scikit-learn model (TF-IDF with logistic regression), trained on 360 labels from outside the test set.</li>
+        <li><strong>Prototype.</strong> A triage queue sends confident labels through and routes the rest to an analyst for a one-click correction, with a monthly brief for the director.</li>
+      </ol>
+
+      <h2>Results</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Measure (150 locked test complaints)</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>AI labels that match my labels</td><td class="num">60.0% (95% interval 52.0% to 67.5%)</td></tr>
+            <tr><td>Cohen's kappa (agreement adjusted for chance)</td><td class="num">0.56, moderate</td></tr>
+            <tr><td>When the AI was confident (88 complaints)</td><td class="num">71.6%</td></tr>
+            <tr><td>When the AI flagged itself unsure (62 complaints)</td><td class="num">43.5%</td></tr>
+            <tr><td>Free open-source classifier</td><td class="num">47.3%</td></tr>
+            <tr><td>Best match from the consumer-picked CFPB category</td><td class="num">32.7%</td></tr>
+            <tr><td>Always guessing the most common theme</td><td class="num">12.7%</td></tr>
+            <tr><td>My manual review time</td><td class="num">51 s mean, 30 s median per complaint</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="figure">
+        <img src="../assets/img/cfpb-triage-prototype.png" alt="Screenshot of the triage prototype: a queue of complaints that need a person, next to a monthly brief for the director." width="1200" loading="lazy">
+        <figcaption>The triage prototype. Complaints the AI labels confidently pass through, and the rest wait for an analyst.</figcaption>
+      </figure>
+
+      <h2>What I would do with this</h2>
+      <p>At 60% agreement, I would not let AI sort complaints without review. The design I would recommend routes confident labels through and sends the rest to a person. Done that way, the test figures suggest accepting confident labels could save up to about 8 of the 14 manual hours per 1,000 complaints. That is an estimate from the test figures, not a measured result. A lender would first label 150 of its own complaints to check agreement on its data, then re-test monthly, because complaint topics shift.</p>
+
+      <h2>Limits</h2>
+      <ul>
+        <li>There is no second human reviewer yet, so I cannot say how close 60% is to what two people would agree on. A second reviewer is labeling 50 test complaints.</li>
+        <li>Six test complaints split on whether a defective car sold by a dealer is a sales problem or a vehicle problem. The rules did not settle it, so the result is kept as scored.</li>
+        <li>Each complaint gets one label, even when it describes several problems. Add-on products and fees were merged into other themes, because the sample was too small to measure them separately.</li>
+        <li>The classifier was trained on 360 labels, 260 of them made by AI, so it inherits some of the AI's errors.</li>
+        <li>Complaints are unverified allegations, not a representative sample of borrowers or lenders.</li>
+      </ul>
+
+      <h2>Data</h2>
+      <p>5,668 auto-loan complaint narratives filed between September 2025 and February 2026, from the CFPB Consumer Complaint Database Narratives Archive. The CFPB stopped publishing new narratives on August 14, 2026, so I used the public archive.</p>
+
+      <section class="project-links" data-hide-if-empty aria-labelledby="links-cfpb">
+        <h2 id="links-cfpb">Project links</h2>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-small" data-proj-link="cfpb-complaint-intelligence:repo" href="#">View the repository</a>
+          <a class="btn btn-secondary btn-small" data-proj-link="cfpb-complaint-intelligence:report" href="#">Read the full write-up</a>
+          <a class="btn btn-secondary btn-small" data-proj-link="cfpb-complaint-intelligence:prototype" href="#">Open the prototype code</a>
+        </div>
+        <p class="muted" style="margin:1rem 0 0;font-size:0.95rem">The prototype runs in your browser. Clone the repository and open the prototype folder, or run it with any local web server.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Elvina Arthur · <span data-year></span></p>
+      <ul class="contact-row" aria-label="Footer contact">
+        <li><a data-link="linkedin" href="#">LinkedIn</a></li>
+        <li><a data-link="github" href="#">GitHub</a></li>
+        <li><a data-link="email" href="#">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
