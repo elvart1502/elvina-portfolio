@@ -485,5 +485,5 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 }
 
 .skill-groups { display: grid; gap: 1.1rem; margin-top: 0.5rem; }
-.skill-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 0.45rem; }
+.skill-label { font-family: "Fraunces", Georgia, serif; font-size: 1.25rem; letter-spacing: 0.01em; color: var(--plum-deep); font-weight: 600; margin: 0 0 0.6rem; }
 .skill-group .tags { margin: 0; }
