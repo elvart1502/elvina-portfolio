@@ -21,7 +21,7 @@ window.SITE = {
   name: "Elvina Arthur",
 
   links: {
-    linkedin: "",                              // e.g. "https://www.linkedin.com/in/your-handle"
+    linkedin: "https://www.linkedin.com/in/elvina-arthur/",
     github: "https://github.com/elvart1502",
     email: "edarthur@smu.edu"                  // e.g. "you@example.com"
   },
