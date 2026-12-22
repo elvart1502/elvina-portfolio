@@ -1,3 +1,8 @@
+// Case-study paths in site-data.js are written from the homepage ("projects/x.html").
+// On the projects page itself, the folder is already the current one, so drop the prefix.
+function caseHref(path) {
+  return /\/projects\//.test(location.pathname) ? path.replace(/^projects\//, "") : path;
+}
 /* Renders data from site-data.js, hides controls with no link, and runs the mobile menu.
    The pages still read correctly without JavaScript; only the lists and link targets need it. */
 (function () {
@@ -65,7 +70,7 @@
 
   function projectCard(p) {
     var titleNode = p.caseStudy
-      ? el("a", { href: p.caseStudy }, p.title)
+      ? el("a", { href: caseHref(p.caseStudy) }, p.title)
       : p.title;
     var card = el("article", { class: "card", "data-tags": p.tags.join(" ") }, [
       el("p", { class: "card-kind" }, p.kind),
@@ -81,7 +86,7 @@
     // The write-up link is shown here only when there is no case study page.
     var actions = el("div", { class: "card-actions" });
     if (p.caseStudy) {
-      actions.appendChild(el("a", { class: "btn btn-primary btn-small", href: p.caseStudy }, "Read the case study"));
+      actions.appendChild(el("a", { class: "btn btn-primary btn-small", href: caseHref(p.caseStudy) }, "Read the case study"));
     }
     var order = p.caseStudy ? ["repo", "demo", "prototype", "slides"] : ["repo", "report", "demo", "prototype", "slides"];
     order.forEach(function (field) {
