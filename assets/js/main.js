@@ -1,7 +1,7 @@
 // Case-study paths in site-data.js are written from the homepage ("projects/x.html").
 // On the projects page itself, the folder is already the current one, so drop the prefix.
 function caseHref(path) {
-  return /\/projects\//.test(location.pathname) ? path.replace(/^projects\//, "") : path;
+  return /\/projects(\/|$)/.test(location.pathname) ? path.replace(/^projects\//, "") : path;
 }
 /* Renders data from site-data.js, hides controls with no link, and runs the mobile menu.
    The pages still read correctly without JavaScript; only the lists and link targets need it. */
