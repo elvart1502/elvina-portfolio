@@ -23,7 +23,7 @@ window.SITE = {
   links: {
     linkedin: "",                              // e.g. "https://www.linkedin.com/in/your-handle"
     github: "https://github.com/elvart1502",
-    email: ""                                  // e.g. "you@example.com"
+    email: "edarthur@smu.edu"                  // e.g. "you@example.com"
   },
 
   resumes: [
