@@ -43,7 +43,7 @@ window.SITE = {
       key: "cybersecurity",
       label: "Cybersecurity Resume",
       focus: "Identity and access security, login systems and IT support experience in healthcare.",
-      file: ""
+      file: "files/Elvina-Arthur-Cybersecurity-Resume.pdf"
     }
   ],
 
